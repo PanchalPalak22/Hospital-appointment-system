@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Edit Profile</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <label>Full Name</label>
+    <input type="text" name="first_name" value="{{ request.user.first_name }}" required>
+
+    <label>Phone</label>
+    <input type="text" name="phone" value="{{ profile.phone }}">
+
+    {% if patient %}
+        <label>Age</label>
+        <input type="number" name="age" value="{{ patient.age }}" required>
+
+        <label>Address</label>
+        <input type="text" name="address" value="{{ patient.address }}">
+    {% endif %}
+
+    {% if doctor %}
+        <label>Specialization</label>
+        <input type="text" name="specialization" value="{{ doctor.specialization }}" required>
+
+        <label>Fees</label>
+        <input type="number" name="fees" value="{{ doctor.fees }}" required>
+
+        <label>Available Days</label>
+        <input type="text" name="available_days" value="{{ doctor.available_days }}" placeholder="e.g. Mon,Wed,Fri">
+    {% endif %}
+
+    <button type="submit">Update Profile</button>
+</form>
+{% endblock %}

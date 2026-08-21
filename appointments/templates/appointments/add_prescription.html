@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Add Prescription</h2>
+<p style="text-align:center; margin-bottom:15px;">
+    Patient: {{ appointment.patient.user.first_name }} | Date: {{ appointment.date }}
+</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <label>Medicines</label>
+    <textarea name="medicines" rows="4" style="width:100%; padding:10px; margin:8px 0;" required></textarea>
+
+    <label>Notes</label>
+    <textarea name="notes" rows="3" style="width:100%; padding:10px; margin:8px 0;"></textarea>
+
+    <button type="submit">Save & Mark Completed</button>
+</form>
+{% endblock %}

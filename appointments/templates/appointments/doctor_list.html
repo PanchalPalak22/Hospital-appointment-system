@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Available Doctors</h2>
+
+{% if doctors %}
+    {% for doctor in doctors %}
+        <div style="border:1px solid #ddd; padding:15px; margin-bottom:10px; border-radius:6px;">
+            <h3>Dr. {{ doctor.user.first_name }}</h3>
+            <p>Specialization: {{ doctor.specialization }}</p>
+            <p>Fees: ₹{{ doctor.fees }}</p>
+            <p>Available: {{ doctor.available_days }}</p>
+            <a href="{% url 'book_appointment' doctor.id %}">
+                <button type="button">Book Appointment</button>
+            </a>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>Abhi koi doctor available nahi hai.</p>
+{% endif %}
+{% endblock %}

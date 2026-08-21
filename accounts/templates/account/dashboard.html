@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Welcome, {{ user.first_name }}!</h2>
+<p style="text-align:center; margin-bottom:20px;">Role: <strong>{{ profile.role|title }}</strong></p>
+
+{% if profile.role == 'patient' %}
+    <p style="text-align:center; margin-bottom:15px;">
+        <a href="{% url 'doctor_list' %}"><button type="button">Book New Appointment</button></a>
+    </p>
+{% endif %}
+
+<p style="text-align:center;">
+    <a href="{% url 'my_appointments' %}"><button type="button">My Appointments</button></a>
+</p>
+
+<p style="text-align:center;">
+    <a href="{% url 'edit_profile' %}"><button type="button">Edit Profile</button></a>
+</p>
+{% endblock %}
